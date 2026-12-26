@@ -1,0 +1,29 @@
+--- a/package/maofan/luci-app-maofan/files/www/luci-static/resources/view/maofan/overview.js
++++ b/package/maofan/luci-app-maofan/files/www/luci-static/resources/view/maofan/overview.js
+@@ -216,6 +216,26 @@
+ 				});
+ 			}
+ 		});
++		/* maofan&Fanchmwrt: optional home dashboard embed */
++		var afRpc = rpc.declare({ object: 'maofan-appfilter', method: 'snapshot', expect: {} });
++		var afBox = E('div', { 'class': 'mf-card maf-home-embed' }, ['应用与上网行为加载中…']);
++		root.appendChild(afBox);
++		afRpc().then(function(d) {
++			if (!d || !d.available) { afBox.style.display = 'none'; return; }
++			var c = d.counts || {};
++			var afUrl = resolveMenuUrl(menuTree, ['admin/network/maofan_appfilter'], 'admin/network/maofan_appfilter');
++			var card = E('div', { 'class': 'mf-card maf-home-embed maf-appfilter' }, [
++				E('div', { 'class': 'maf-card-head' }, [
++					E('div', { 'class': 'maf-card-title' }, ['应用与上网行为']),
++					E('a', { 'class': 'maf-pill info', 'href': L.url(afUrl) }, ['查看详情'])
++				]),
++				E('div', { 'class': 'maf-row-sub' }, [
++					'在线终端 ' + (c.clients || 0) + ' · 活跃应用 ' + (c.active_apps || 0) +
++					' · URL 记录 ' + (c.history || 0)
++				])
++			]);
++			if (afBox.parentNode) afBox.parentNode.replaceChild(card, afBox);
++		}).catch(function() { afBox.style.display = 'none'; });
+ 		return root;
+ 	},
+ 	handleSaveApply: null,

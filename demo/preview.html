@@ -1,0 +1,583 @@
+<!DOCTYPE html><html lang="zh-CN" data-darkmode="true"><head><meta charset="utf-8"><title>FanchmWrt Dashboard Preview</title>
+<style>html,body{margin:0;background:#101114;color:#e7eaf0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.shell{display:grid;grid-template-columns:192px minmax(0,1fr);min-height:100vh}
+.side{background:#17181c;border-right:1px solid #2c2f36;padding:18px 12px;display:flex;flex-direction:column}
+.brand{font-size:15px;font-weight:700;color:#fff;padding:2px 8px 24px}
+.nav{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#9aa2b2}
+.nav div{padding:9px 10px;border-radius:8px;display:flex;justify-content:space-between}
+.nav div.on{background:#252932;color:#fff;font-weight:600}
+.nav .gear{margin-top:auto;color:#8b92a3}
+.main{padding:14px 18px 24px;background:#101114;min-width:0}
+</style><style>/*
+ * FanchmWrt visual skin for the MaoFan LuCI shell
+ * Palette and layout tokens follow FanchmWrt's enterprise-blue design language.
+ * Base shell: luci-theme-maofan (Apache-2.0), see NOTICE.md.
+ * Loaded after cascade.css so all original functionality is preserved.
+ */
+
+:root {
+	--mf-bg: #edf2fa;
+	--mf-card: #ffffff;
+	--mf-card-subtle: #eaf1fc;
+	--mf-ink: #14233b;
+	--mf-muted: #596b82;
+	--mf-border: #dfe6f0;
+	--mf-accent: #3167d5;
+	--mf-down: #336bd7;
+	--mf-up: #15986e;
+	--mf-green: #05795a;
+	--mf-yellow: #965505;
+	--mf-danger: #bc3545;
+	--mf-ok-bg: rgba(5, 121, 90, .10);
+	--mf-ok-fg: #05795a;
+	--mf-warn-bg: #fff2d9;
+	--mf-warn-fg: #965505;
+	--mf-danger-bg: rgba(188, 53, 69, .10);
+	--mf-danger-fg: #be3949;
+	--mf-info-bg: #e7efff;
+	--mf-info-fg: #2458bf;
+	--mf-muted-bg: #eaf1fc;
+	--mf-muted-fg: #596b82;
+	--mf-primary: #3167d5;
+	--mf-primary-fg: #ffffff;
+	--mf-shadow: 0 2px 8px rgba(12, 29, 54, .05);
+	--fwx-panel-shadow: 0 8px 28px rgba(24, 35, 50, .10), 0 2px 5px rgba(24, 35, 50, .06);
+	--fwx-sidebar-bg: #f4f5f7;
+	--fwx-sidebar-width: 192px;
+	--background-color-high: #ffffff;
+	--background-color-medium: #eaf1fc;
+	--background-color-low: #f3f6fb;
+	--text-color-highest: #14233b;
+	--text-color-high: #1d2c44;
+	--text-color-medium: #596b82;
+	--text-color-low: #62748d;
+	--border-color-high: #a4b6d0;
+	--border-color-medium: #ccd8e9;
+	--border-color-low: #dfe6f0;
+	--primary-color-high: #275dc5;
+	--primary-color-medium: #3167d5;
+	--primary-color-low: #2857b6;
+	--focus-rgb: 49, 103, 213;
+	--selection-background: #e7efff;
+	--selection-text: #2458bf;
+}
+
+html[data-darkmode="true"] {
+	--mf-bg: #0d0e10;
+	--mf-card: #15171a;
+	--mf-card-subtle: #22252a;
+	--mf-ink: #f4f5f7;
+	--mf-muted: #a9afb7;
+	--mf-border: #262a2f;
+	--mf-accent: #7eacff;
+	--mf-down: #7eacff;
+	--mf-up: #52c99a;
+	--mf-green: #44caa1;
+	--mf-yellow: #edb66c;
+	--mf-danger: #ff8f98;
+	--mf-ok-bg: rgba(68, 202, 161, .14);
+	--mf-ok-fg: #44caa1;
+	--mf-warn-bg: rgba(237, 182, 108, .14);
+	--mf-warn-fg: #edb66c;
+	--mf-danger-bg: rgba(255, 143, 152, .14);
+	--mf-danger-fg: #ff8f98;
+	--mf-info-bg: rgba(126, 172, 255, .14);
+	--mf-info-fg: #90b8ff;
+	--mf-muted-bg: #22252a;
+	--mf-muted-fg: #a9afb7;
+	--mf-primary: #3167d5;
+	--mf-primary-fg: #ffffff;
+	--mf-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+	--fwx-panel-shadow: 0 12px 36px rgba(0, 0, 0, .44);
+	--fwx-sidebar-bg: #111214;
+	--background-color-high: #1b1d21;
+	--background-color-medium: #2b2f35;
+	--background-color-low: #22252a;
+	--text-color-highest: #f4f5f7;
+	--text-color-high: #e8eaed;
+	--text-color-medium: #a9afb7;
+	--text-color-low: #8a9099;
+	--border-color-high: #484e56;
+	--border-color-medium: #353a41;
+	--border-color-low: #262a2f;
+	--primary-color-high: #7eacff;
+	--primary-color-medium: #4f84e8;
+	--primary-color-low: #3d6fd0;
+	--focus-rgb: 126, 172, 255;
+	--selection-background: rgba(126, 172, 255, .13);
+	--selection-text: #90b8ff;
+}
+
+/* Sidebar: FanchmWrt 192px Chinese navigation rail */
+body > header {
+	width: var(--fwx-sidebar-width);
+	background: var(--fwx-sidebar-bg);
+	border-right: 1px solid var(--mf-border);
+	padding: 14px 10px 12px;
+}
+
+header .brand,
+header .brand:hover {
+	padding: 22px 8px 20px;
+	margin-bottom: 12px;
+	border-bottom: 1px solid var(--mf-border);
+}
+
+header #topmenu a,
+header #topmenu a:hover {
+	border-radius: 9px;
+	color: var(--text-color-medium);
+}
+
+header #topmenu a:hover {
+	background: var(--mf-card-subtle);
+	color: var(--mf-ink);
+}
+
+header #topmenu .mf-current > a,
+header #topmenu li.active > a {
+	background: var(--selection-background);
+	color: var(--selection-text);
+	font-weight: 600;
+}
+
+header #topmenu .dropdown-menu {
+	background: var(--mf-card);
+	border: 1px solid var(--mf-border);
+	border-radius: 10px;
+	box-shadow: var(--fwx-panel-shadow);
+}
+
+#maincontent.container {
+	margin-left: var(--fwx-sidebar-width);
+	padding: 22px 26px;
+}
+
+body > footer {
+	margin-left: calc(var(--fwx-sidebar-width) + 28px);
+}
+
+@media (min-width: 801px) {
+	html:not([data-nav="top"]) body > header {
+		overflow: hidden;
+	}
+	html:not([data-nav="top"]) header #topmenu.nav {
+		overflow-y: auto;
+		overflow-x: hidden;
+		min-height: 0;
+	}
+}
+
+html[data-sidebar="collapsed"]:not([data-nav="top"]) body > header {
+	width: 60px;
+	padding: 18px 8px 14px;
+}
+
+html[data-sidebar="collapsed"]:not([data-nav="top"]) #maincontent.container {
+	margin-left: 60px;
+}
+
+html[data-sidebar="collapsed"]:not([data-nav="top"]) body > footer {
+	margin-left: 88px;
+}
+
+/* Cards, tables and form controls */
+#maincontent .cbi-map,
+#maincontent .cbi-section,
+#maincontent .mf-dashboard .mf-card,
+#maincontent .mf-card {
+	background: var(--mf-card);
+	border: 1px solid var(--mf-border);
+	border-radius: 14px;
+	box-shadow: var(--mf-shadow);
+}
+
+.table {
+	border-radius: 10px;
+	overflow: hidden;
+	background-color: var(--mf-card);
+}
+
+.table .tr.table-titles > .th,
+.table .tr.cbi-section-table-titles > .th,
+.table .th {
+	background-color: var(--background-color-medium);
+	color: var(--text-color-medium);
+}
+
+.cbi-button,
+.cbi-button.important,
+button.important,
+input[type="submit"] {
+	border-radius: 9px;
+}
+
+.cbi-button.important,
+button.important,
+input[type="submit"].cbi-button-action {
+	background: linear-gradient(105deg, #296ce0, #485bd8);
+	color: #fff;
+	border: 0;
+	box-shadow: 0 5px 14px rgba(43, 90, 208, .22);
+}
+
+html[data-darkmode="true"] .cbi-button.important,
+html[data-darkmode="true"] button.important {
+	background: linear-gradient(105deg, #3167d5, #4f7de6);
+	box-shadow: 0 5px 14px rgba(0, 0, 0, .32);
+}
+
+.cbi-button:hover,
+button.important:hover {
+	filter: brightness(1.04);
+}
+
+/* Mobile top navigation bar */
+@media (max-width: 800px) {
+	body > header,
+	html[data-sidebar="collapsed"]:not([data-nav="top"]) body > header {
+		width: 100%;
+		background: linear-gradient(110deg, #19283f, #203453);
+		color: #f2f6ff;
+		border-bottom: 1px solid rgba(92, 106, 123, .34);
+	}
+	#maincontent.container,
+	html[data-sidebar="collapsed"]:not([data-nav="top"]) #maincontent.container {
+		margin-left: 0;
+	}
+	body > footer,
+	html[data-sidebar="collapsed"]:not([data-nav="top"]) body > footer {
+		margin-left: 0;
+	}
+}
+</style><style>.mf-dashboard.maf-appfilter {
+	padding: 20px 24px 32px;
+}
+
+.maf-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 18px;
+}
+
+.maf-title {
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.maf-sub {
+	font-size: 12px;
+	color: var(--mf-muted);
+	margin-top: 4px;
+}
+
+.maf-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.maf-pill.ok { background: var(--mf-ok-bg); color: var(--mf-ok-fg); }
+.maf-pill.warn { background: var(--mf-warn-bg); color: var(--mf-warn-fg); }
+.maf-pill.muted { background: var(--mf-muted-bg); color: var(--mf-muted-fg); }
+.maf-pill.info { background: var(--mf-info-bg); color: var(--mf-info-fg); }
+
+.maf-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.maf-kpi {
+	background: var(--mf-card);
+	border: 1px solid var(--mf-border);
+	border-radius: 12px;
+	padding: 14px 16px;
+}
+
+.maf-kpi-label {
+	font-size: 12px;
+	color: var(--mf-muted);
+}
+
+.maf-kpi-value {
+	font-size: 24px;
+	font-weight: 600;
+	margin-top: 6px;
+	line-height: 1.2;
+}
+
+.maf-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	gap: 14px;
+	margin-bottom: 14px;
+}
+
+.maf-card {
+	background: var(--mf-card);
+	border: 1px solid var(--mf-border);
+	border-radius: 12px;
+	padding: 16px 18px;
+	min-width: 0;
+}
+
+.maf-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.maf-card-title {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.maf-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 0;
+	border-top: 1px solid var(--mf-border);
+	min-width: 0;
+}
+
+.maf-row:first-child { border-top: 0; padding-top: 0; }
+.maf-row:last-child { padding-bottom: 0; }
+
+.maf-row-main { min-width: 0; flex: 1; }
+.maf-row-name { font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.maf-row-sub { font-size: 12px; color: var(--mf-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+.maf-row-side { text-align: right; flex: none; }
+.maf-rate { font-size: 12px; color: var(--mf-down); margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+.maf-bar-row { margin-bottom: 12px; }
+.maf-bar-row:last-child { margin-bottom: 0; }
+.maf-bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 5px; }
+.maf-bar-value { color: var(--mf-muted); font-variant-numeric: tabular-nums; }
+.maf-bar-track { height: 6px; border-radius: 3px; background: var(--mf-card-subtle); overflow: hidden; }
+.maf-bar-fill { height: 100%; background: var(--mf-accent); border-radius: 3px; }
+
+.maf-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.maf-select { font-size: 12px; max-width: 220px; }
+.maf-empty { font-size: 13px; color: var(--mf-muted); padding: 18px 0; text-align: center; }
+.maf-notice { font-size: 12px; color: var(--mf-warn-fg); background: var(--mf-warn-bg); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
+.maf-url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+@media (max-width: 900px) {
+	.maf-grid { grid-template-columns: 1fr; }
+	.maf-head { flex-direction: column; }
+	.mf-dashboard.maf-appfilter { padding: 14px 12px 24px; }
+}
+
+/* FanchmWrt enterprise-blue finish (inherits --mf-* tokens from the active skin) */
+.maf-kpi,
+.maf-card {
+	border-radius: 14px;
+	box-shadow: 0 2px 8px rgba(12, 29, 54, .05);
+}
+html[data-darkmode="true"] .maf-kpi,
+html[data-darkmode="true"] .maf-card {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+}
+.maf-title { color: var(--mf-ink); }
+.maf-pill.info {
+	background: var(--mf-info-bg);
+	color: var(--mf-info-fg);
+}
+.maf-bar-fill {
+	background: linear-gradient(90deg, var(--mf-accent), var(--mf-down));
+}
+
+/* ---- FanchmWrt dashboard.png parity (parity layout, real router telemetry) ---- */
+.fcm-dash {
+	--fcm-bg: #eef2f8;
+	--fcm-panel: #ffffff;
+	--fcm-panel-2: #f4f7fb;
+	--fcm-border: #dfe5ef;
+	--fcm-text: #1d2533;
+	--fcm-muted: #7b8598;
+	--fcm-blue: #3167d5;
+	--fcm-green: #17a673;
+	--fcm-purple: #7c5cff;
+	--fcm-orange: #f59e0b;
+	--fcm-red: #e5484d;
+	--fcm-shadow: 0 1px 2px rgba(20, 35, 65, .05);
+	color: var(--fcm-text);
+	font-size: 12px;
+}
+
+html[data-darkmode="true"] .fcm-dash {
+	--fcm-bg: #101114;
+	--fcm-panel: #1b1c20;
+	--fcm-panel-2: #22242a;
+	--fcm-border: #2c2f36;
+	--fcm-text: #e7eaf0;
+	--fcm-muted: #8b92a3;
+	--fcm-blue: #3167d5;
+	--fcm-green: #2dbf88;
+	--fcm-purple: #8b6cff;
+	--fcm-shadow: none;
+}
+
+.fcm-dash *, .fcm-dash *::before, .fcm-dash *::after { box-sizing: border-box; }
+
+.fcm-crumb {
+	display: flex; align-items: center; gap: 8px;
+	padding: 8px 12px; margin-bottom: 10px;
+	background: var(--fcm-panel); border: 1px solid var(--fcm-border);
+	border-radius: 10px; color: var(--fcm-muted); font-size: 11px;
+}
+.fcm-crumb b { color: var(--fcm-text); font-weight: 600; }
+.fcm-crumb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fcm-orange); }
+
+.fcm-kpis {
+	display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px;
+}
+.fcm-kpi {
+	background: var(--fcm-panel); border: 1px solid var(--fcm-border);
+	border-radius: 10px; padding: 12px 14px; min-height: 62px;
+	box-shadow: var(--fcm-shadow); display: flex; flex-direction: column; justify-content: space-between;
+}
+.fcm-kpi-label { color: var(--fcm-muted); font-size: 11px; }
+.fcm-kpi-value { font-size: 18px; font-weight: 650; letter-spacing: .2px; margin-top: 6px; }
+.fcm-kpi-value.ok { color: var(--fcm-green); }
+.fcm-kpi-value.off { color: var(--fcm-red); }
+
+.fcm-row { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 10px; margin-bottom: 10px; align-items: stretch; }
+.fcm-card {
+	background: var(--fcm-panel); border: 1px solid var(--fcm-border);
+	border-radius: 10px; padding: 12px 14px; box-shadow: var(--fcm-shadow); min-width: 0;
+}
+.fcm-card-title {
+	font-size: 12px; font-weight: 600; color: var(--fcm-text);
+	margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.fcm-card-title small { font-weight: 400; color: var(--fcm-muted); font-size: 10px; }
+.fcm-legend { display: inline-flex; align-items: center; gap: 10px; color: var(--fcm-muted); font-size: 10px; font-weight: 400; }
+.fcm-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+
+.fcm-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.fcm-side .fcm-card { padding: 10px 12px; }
+.fcm-kv { display: flex; justify-content: space-between; gap: 8px; padding: 2.5px 0; color: var(--fcm-muted); font-size: 11px; }
+.fcm-kv span:last-child { color: var(--fcm-text); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 62%; }
+.fcm-ok { color: var(--fcm-green) !important; }
+.fcm-bad { color: var(--fcm-red) !important; }
+
+.fcm-rings { display: flex; justify-content: space-around; gap: 8px; }
+.fcm-ring-box { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.fcm-ring-box label { color: var(--fcm-muted); font-size: 10px; }
+.fcm-ring { width: 54px; height: 54px; transform: rotate(-90deg); }
+.fcm-ring circle { fill: none; stroke-width: 5; }
+.fcm-ring .bg { stroke: var(--fcm-border); }
+.fcm-ring .fg { stroke: var(--fcm-blue); stroke-linecap: round; transition: stroke-dashoffset .4s; }
+.fcm-ring.green .fg { stroke: var(--fcm-green); }
+.fcm-ring-text {
+	position: relative; width: 54px; height: 54px; margin-top: -54px;
+	display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600;
+}
+.fcm-bar { height: 4px; border-radius: 3px; background: var(--fcm-border); overflow: hidden; margin-top: 5px; }
+.fcm-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--fcm-green), var(--fcm-blue)); border-radius: 3px; }
+.fcm-bar.warn > i { background: linear-gradient(90deg, #f59e0b, #e5484d); }
+
+.fcm-chart-svg { width: 100%; display: block; }
+.fcm-chart-foot { display: flex; justify-content: space-between; color: var(--fcm-muted); font-size: 10px; padding: 0 4px; }
+
+.fcm-apps {
+	display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center;
+	padding: 4px 2px 2px; min-height: 56px;
+}
+.fcm-app-item { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px; }
+.fcm-app-icon {
+	width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center;
+	justify-content: center; font-size: 13px; font-weight: 700; color: #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+}
+.fcm-app-name { font-size: 10px; color: var(--fcm-muted); max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fcm-empty { color: var(--fcm-muted); font-size: 11px; padding: 10px 0; }
+
+.fcm-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
+.fcm-donut-wrap { display: flex; align-items: center; gap: 16px; }
+.fcm-donut { width: 150px; height: 150px; flex: 0 0 150px; transform: rotate(-90deg); }
+.fcm-donut circle { fill: none; stroke-width: 22; }
+.fcm-donut-labels { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+.fcm-donut-label { display: flex; align-items: center; gap: 6px; color: var(--fcm-muted); font-size: 10px; }
+.fcm-donut-label i { width: 8px; height: 8px; border-radius: 2px; flex: 0 0 8px; }
+.fcm-donut-label b { margin-left: auto; color: var(--fcm-text); font-weight: 500; }
+
+.fcm-top-row { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 8px; margin: 7px 0; }
+.fcm-top-rank { color: var(--fcm-muted); font-size: 10px; text-align: center; }
+.fcm-top-name { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 3px; gap: 8px; }
+.fcm-top-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fcm-top-name em { color: var(--fcm-muted); font-style: normal; }
+.fcm-top-track { display: flex; height: 9px; border-radius: 2px; background: var(--fcm-panel-2); overflow: hidden; }
+.fcm-top-track .up { background: var(--fcm-blue); }
+.fcm-top-track .down { background: var(--fcm-green); }
+
+.fcm-table { width: 100%; border-collapse: collapse; font-size: 11px; table-layout: fixed; }
+.fcm-table th {
+	text-align: left; color: var(--fcm-muted); font-weight: 500; font-size: 10px;
+	padding: 7px 6px; border-bottom: 1px solid var(--fcm-border); white-space: nowrap;
+}
+.fcm-table td { padding: 8px 6px; border-bottom: 1px solid var(--fcm-border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fcm-table tr:last-child td { border-bottom: none; }
+.fcm-table td:first-child { font-weight: 550; }
+.fcm-url-link { color: var(--fcm-blue); text-decoration: none; }
+
+.fcm-url-list { display: flex; flex-direction: column; gap: 5px; max-height: 120px; overflow: auto; }
+.fcm-url-item { font-size: 10px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fcm-url-item b { color: var(--fcm-green); font-weight: 500; }
+.fcm-url-item span { color: var(--fcm-muted); }
+
+.fcm-foot { color: var(--fcm-muted); font-size: 10px; padding: 6px 2px 12px; display: flex; justify-content: space-between; gap: 10px; }
+.fcm-details { margin-top: 6px; }
+.fcm-details summary { cursor: pointer; color: var(--fcm-muted); font-size: 11px; padding: 6px 2px; user-select: none; }
+.fcm-details summary:hover { color: var(--fcm-blue); }
+
+@media (max-width: 1100px) {
+	.fcm-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.fcm-row, .fcm-two { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+	.fcm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.fcm-donut-wrap { flex-direction: column; align-items: flex-start; }
+	.fcm-table th:nth-child(4), .fcm-table td:nth-child(4),
+	.fcm-table th:nth-child(5), .fcm-table td:nth-child(5) { display: none; }
+}
+</style></head><body><div class="shell"><aside class="side"><div class="brand">FanchmWrt</div><nav class="nav">
+<div class="on">◉ 仪表盘</div><div>▤ 系统监控 ›</div><div>☰ 终端列表</div><div>⇄ 网络设置 ›</div><div>⛨ 行为管理 ›</div><div>▥ 上网审计 ›</div><div class="gear">⚙ 高级设置</div></nav></aside>
+<main class="main fcm-dash">
+<div class="fcm-crumb"><span class="fcm-crumb-dot"></span><span>&gt;</span><b>仪表盘</b><span>· 应用与上网行为（真机数据快照）</span></div>
+<div class="fcm-kpis">
+<div class="fcm-kpi"><div class="fcm-kpi-label">联网状态</div><div class="fcm-kpi-value ok">已联网</div></div>
+<div class="fcm-kpi"><div class="fcm-kpi-label">活跃APP</div><div class="fcm-kpi-value">9</div></div>
+<div class="fcm-kpi"><div class="fcm-kpi-label">在线用户</div><div class="fcm-kpi-value">3</div></div>
+<div class="fcm-kpi"><div class="fcm-kpi-label">连接数</div><div class="fcm-kpi-value">24</div></div>
+<div class="fcm-kpi"><div class="fcm-kpi-label">今日流量</div><div class="fcm-kpi-value">25.2 MB</div></div></div>
+<div class="fcm-row"><div class="fcm-card"><div class="fcm-card-title"><span>流量统计 (wan)</span><div class="fcm-legend"><span><i style="background:var(--fcm-blue)"></i>上行</span><span><i style="background:var(--fcm-purple)"></i>下行</span></div></div><svg class="fcm-chart-svg" viewBox="0 0 720 152"><line x1="8" y1="8.0" x2="712" y2="8.0" stroke="var(--fcm-border)" stroke-dasharray="3 4"/><line x1="8" y1="42.0" x2="712" y2="42.0" stroke="var(--fcm-border)" stroke-dasharray="3 4"/><line x1="8" y1="76.0" x2="712" y2="76.0" stroke="var(--fcm-border)" stroke-dasharray="3 4"/><line x1="8" y1="110.0" x2="712" y2="110.0" stroke="var(--fcm-border)" stroke-dasharray="3 4"/><line x1="8" y1="144.0" x2="712" y2="144.0" stroke="var(--fcm-border)" stroke-dasharray="3 4"/><path d="M8.0 144.0 L38.6 144.0 L69.2 144.0 L99.8 144.0 L130.4 144.0 L161.0 144.0 L191.7 144.0 L222.3 144.0 L252.9 144.0 L283.5 144.0 L314.1 144.0 L344.7 144.0 L375.3 144.0 L405.9 144.0 L436.5 144.0 L467.1 144.0 L497.7 144.0 L528.3 144.0 L559.0 144.0 L589.6 144.0 L620.2 108.6 L650.8 51.6 L681.4 93.9 L712.0 144.0 L712.0 144.0 L8.0 144.0 Z" fill="var(--fcm-green)" fill-opacity=".18"/><path d="M8.0 144.0 L38.6 144.0 L69.2 144.0 L99.8 144.0 L130.4 144.0 L161.0 144.0 L191.7 144.0 L222.3 144.0 L252.9 144.0 L283.5 144.0 L314.1 144.0 L344.7 144.0 L375.3 144.0 L405.9 144.0 L436.5 144.0 L467.1 144.0 L497.7 144.0 L528.3 144.0 L559.0 144.0 L589.6 144.0 L620.2 100.4 L650.8 77.4 L681.4 8.0 L712.0 144.0 L712.0 144.0 L8.0 144.0 Z" fill="var(--fcm-purple)" fill-opacity=".20"/><path d="M8.0 144.0 L38.6 144.0 L69.2 144.0 L99.8 144.0 L130.4 144.0 L161.0 144.0 L191.7 144.0 L222.3 144.0 L252.9 144.0 L283.5 144.0 L314.1 144.0 L344.7 144.0 L375.3 144.0 L405.9 144.0 L436.5 144.0 L467.1 144.0 L497.7 144.0 L528.3 144.0 L559.0 144.0 L589.6 144.0 L620.2 108.6 L650.8 51.6 L681.4 93.9 L712.0 144.0" fill="none" stroke="var(--fcm-green)" stroke-width="1.8"/><path d="M8.0 144.0 L38.6 144.0 L69.2 144.0 L99.8 144.0 L130.4 144.0 L161.0 144.0 L191.7 144.0 L222.3 144.0 L252.9 144.0 L283.5 144.0 L314.1 144.0 L344.7 144.0 L375.3 144.0 L405.9 144.0 L436.5 144.0 L467.1 144.0 L497.7 144.0 L528.3 144.0 L559.0 144.0 L589.6 144.0 L620.2 100.4 L650.8 77.4 L681.4 8.0 L712.0 144.0" fill="none" stroke="var(--fcm-purple)" stroke-width="1.8"/></svg><div class="fcm-chart-foot"><span>上行 0 B/s</span><span>下行 151 B/s</span></div></div>
+<div class="fcm-side">
+<div class="fcm-card"><div class="fcm-card-title"><span>系统信息</span></div><div class="fcm-kv"><span>主机名</span><span class="">OpenWrt</span></div><div class="fcm-kv"><span>设备型号</span><span class="">VMware, Inc. VMware Virtual Platform</span></div><div class="fcm-kv"><span>固件版本</span><span class="">ImmortalWrt SNAPSHOT r42542-e695009c15</span></div><div class="fcm-kv"><span>内核版本</span><span class="">Linux</span></div><div class="fcm-kv"><span>运行时间</span><span class="">0天 2小时 44分</span></div></div>
+<div class="fcm-card"><div class="fcm-card-title"><span>运行状态</span></div><div class="fcm-rings"><div class="fcm-ring-box"><svg class="fcm-ring " viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="22"/><circle class="fg" cx="27" cy="27" r="22" stroke-dasharray="138.2" stroke-dashoffset="136.8"/></svg><div class="fcm-ring-text">1%</div><label>CPU</label></div><div class="fcm-ring-box"><svg class="fcm-ring green" viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="22"/><circle class="fg" cx="27" cy="27" r="22" stroke-dasharray="138.2" stroke-dashoffset="91.2"/></svg><div class="fcm-ring-text">34%</div><label>内存</label></div></div></div>
+<div class="fcm-card"><div class="fcm-card-title"><span>网络</span></div><div class="fcm-kv"><span>LAN</span><span class="">172.16.20.89</span></div><div class="fcm-kv"><span>WAN</span><span class="">172.16.20.89</span></div><div class="fcm-kv"><span>网关</span><span class="">172.16.20.1</span></div><div class="fcm-kv"><span>DNS</span><span class="">223.5.5.5, 119.29.29.29</span></div></div>
+<div class="fcm-card"><div class="fcm-card-title"><span>端口状态</span></div><div class="fcm-kv"><span>LAN (eth0)</span><span class="fcm-ok">已连接 · 10.0Gbps</span></div></div>
+<div class="fcm-card"><div class="fcm-card-title"><span>磁盘空间</span></div><div class="fcm-kv"><span>可用</span><span class="">1.6 GB / 1.9 GB</span></div><div class="fcm-bar"><i style="width:17%"></i></div></div>
+<div class="fcm-card"><div class="fcm-card-title"><span>活跃 URL</span><small>10 条</small></div><div class="fcm-url-list"><div class="fcm-url-item"><b>[微博] </b><span>weibo.com</span></div><div class="fcm-url-item"><b>[支付宝] </b><span>www.alipay.com</span></div><div class="fcm-url-item"><b>[淘宝] </b><span>www.taobao.com</span></div><div class="fcm-url-item"><b>[哔哩哔哩] </b><span>www.bilibili.com</span></div><div class="fcm-url-item"><b>[QQ] </b><span>www.qq.com</span></div><div class="fcm-url-item"><b>[抖音短视频] </b><span>www.douyin.com</span></div><div class="fcm-url-item"><b>[京东] </b><span>www.jd.com</span></div><div class="fcm-url-item"><b>[百度] </b><span>www.baidu.com</span></div></div></div>
+</div></div>
+<div class="fcm-card"><div class="fcm-card-title"><span>正在访问</span><small>按访问记录统计</small></div><div class="fcm-apps"><div class="fcm-app-item" title="百度"><div class="fcm-app-icon" style="background:#3167d5">百</div><div class="fcm-app-name">百度</div></div><div class="fcm-app-item" title="支付宝"><div class="fcm-app-icon" style="background:#2dbf88">支</div><div class="fcm-app-name">支付宝</div></div><div class="fcm-app-item" title="微博"><div class="fcm-app-icon" style="background:#7c5cff">微</div><div class="fcm-app-name">微博</div></div><div class="fcm-app-item" title="哔哩哔哩"><div class="fcm-app-icon" style="background:#f59e0b">B</div><div class="fcm-app-name">哔哩哔哩</div></div><div class="fcm-app-item" title="淘宝"><div class="fcm-app-icon" style="background:#e5484d">淘</div><div class="fcm-app-name">淘宝</div></div><div class="fcm-app-item" title="QQ"><div class="fcm-app-icon" style="background:#06b6d4">Q</div><div class="fcm-app-name">QQ</div></div><div class="fcm-app-item" title="京东"><div class="fcm-app-icon" style="background:#ec4899">京</div><div class="fcm-app-name">京东</div></div><div class="fcm-app-item" title="抖音短视频"><div class="fcm-app-icon" style="background:#84cc16">抖</div><div class="fcm-app-name">抖音短视频</div></div><div class="fcm-app-item" title="工商银行"><div class="fcm-app-icon" style="background:#3167d5">工</div><div class="fcm-app-name">工商银行</div></div></div></div>
+<div class="fcm-two"><div class="fcm-card"><div class="fcm-card-title"><span>APP 使用时长分布</span><small>按访问次数归类</small></div><div class="fcm-donut-wrap"><svg class="fcm-donut" viewBox="0 0 150 150"><circle cx="75" cy="75" r="54" stroke="var(--fcm-border)"/><circle cx="75" cy="75" r="54" stroke="#3167d5" stroke-dasharray="101.8 237.5" stroke-dashoffset="0.0"/><circle cx="75" cy="75" r="54" stroke="#2dbf88" stroke-dasharray="101.8 237.5" stroke-dashoffset="-101.8"/><circle cx="75" cy="75" r="54" stroke="#7c5cff" stroke-dasharray="67.9 271.4" stroke-dashoffset="-203.6"/><circle cx="75" cy="75" r="54" stroke="#f59e0b" stroke-dasharray="67.9 271.4" stroke-dashoffset="-271.4"/></svg><div class="fcm-donut-labels"><div class="fcm-donut-label"><i style="background:#3167d5"></i><span>聊天</span><b>3</b></div><div class="fcm-donut-label"><i style="background:#2dbf88"></i><span>常用网站</span><b>3</b></div><div class="fcm-donut-label"><i style="background:#7c5cff"></i><span>购物</span><b>2</b></div><div class="fcm-donut-label"><i style="background:#f59e0b"></i><span>视频</span><b>2</b></div></div></div></div>
+<div class="fcm-card"><div class="fcm-card-title"><span>用户流量 Top8</span><div class="fcm-legend"><span><i style="background:var(--fcm-blue)"></i>上行</span><span><i style="background:var(--fcm-green)"></i>下行</span></div></div><div class="fcm-top-row"><div class="fcm-top-rank">1</div><div><div class="fcm-top-name"><span>fc:60:9b:81:e7:ca (1.3 KB)</span><em></em></div><div class="fcm-top-track"><i class="up" style="width:100%"></i><i class="down" style="width:0%"></i></div></div></div><div class="fcm-top-row"><div class="fcm-top-rank">2</div><div><div class="fcm-top-name"><span>00:0c:29:04:58:48 (1.2 KB)</span><em></em></div><div class="fcm-top-track"><i class="up" style="width:91%"></i><i class="down" style="width:0%"></i></div></div></div><div class="fcm-top-row"><div class="fcm-top-rank">3</div><div><div class="fcm-top-name"><span>b2:8c:27:b5:7d:87 (0 B)</span><em>pan.baidu.com</em></div><div class="fcm-top-track"><i class="up" style="width:0%"></i><i class="down" style="width:0%"></i></div></div></div></div></div>
+<div class="fcm-card" style="overflow-x:auto"><div class="fcm-card-title"><span>设备流量 Top8</span><small>按今日流量排序</small></div><table class="fcm-table"><thead><tr><th>设备</th><th>IP</th><th>上行量</th><th>下载量</th><th>连接数</th><th>最近APP</th><th>最近URL</th></tr></thead><tbody><tr><td title="fc:60:9b:81:e7:ca">fc:60:9b:81:e7:ca</td><td>172.16.20.1</td><td>1.3 KB</td><td>0 B</td><td>2</td><td>--</td><td><span class="fcm-url-link">--</span></td></tr><tr><td title="00:0c:29:04:58:48">00:0c:29:04:58:48</td><td>172.16.20.95</td><td>1.2 KB</td><td>0 B</td><td>0</td><td>--</td><td><span class="fcm-url-link">--</span></td></tr><tr><td title="b2:8c:27:b5:7d:87">b2:8c:27:b5:7d:87</td><td>172.16.20.99</td><td>0 B</td><td>0 B</td><td>4</td><td>百度</td><td><span class="fcm-url-link">pan.baidu.com</span></td></tr></tbody></table></div>
+<div class="fcm-foot"><span>数据来源：MaoFan Telemetry + dnsmasq 域名特征库（252 条规则） · 真机 172.16.20.89 快照</span><span>更新于 2026-12-24 22:57</span></div>
+</main></div></body></html>

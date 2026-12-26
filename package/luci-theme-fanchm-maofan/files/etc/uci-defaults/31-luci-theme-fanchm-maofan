@@ -1,0 +1,6 @@
+#!/bin/sh
+uci -q delete luci.themes.FanchmMaofan
+uci -q delete luci.themes.iKuai_Openwrt
+uci set luci.themes.iKuai_Openwrt='/luci-static/fanchm-maofan'
+uci commit luci
+exit 0

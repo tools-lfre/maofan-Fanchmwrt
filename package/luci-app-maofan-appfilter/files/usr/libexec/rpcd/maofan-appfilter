@@ -1,0 +1,57 @@
+#!/bin/sh
+
+# A logd restart recreates /dev/log while dnsmasq keeps the old socket, so
+# query[A] logging silently stops and the dashboard looks frozen. Probe at most
+# every 120s and heal the link if needed. The probe comes from 127.0.0.1 and is
+# deliberately excluded from the DNS history, so it never pollutes statistics.
+log_watch() {
+	[ -x /etc/init.d/dnsmasq ] && command -v nslookup >/dev/null 2>&1 || return 0
+	now="$(date +%s)"
+	last="$(cat /tmp/maofan-log-watch 2>/dev/null)"
+	case "$last" in ''|*[!0-9]*) last=0 ;; esac
+	[ $((now - last)) -lt 120 ] && return 0
+	echo "$now" > /tmp/maofan-log-watch
+	probe='maofan-log-probe.example.com'
+	# BusyBox nslookup has no -T option and can stall for minutes when upstream DNS
+	# is unreachable. dnsmasq writes the query log as soon as the query arrives,
+	# so fire the probe and stop waiting after 1s.
+	nslookup "$probe" 127.0.0.1 >/dev/null 2>&1 &
+	nsl_pid=$!
+	sleep 1
+	kill -9 "$nsl_pid" 2>/dev/null || true
+	wait "$nsl_pid" 2>/dev/null || true
+	logread | grep -q -F "query[A] $probe" && return 0
+	/etc/init.d/dnsmasq restart >/dev/null 2>&1
+}
+
+# Some minimal BusyBox builds do not include the `timeout` applet; fall back to
+# running ucode directly so the dashboard never fails with "No response".
+run_ucode() {
+	limit="$1"; action="$2"; body="$3"
+	if command -v timeout >/dev/null 2>&1; then
+		printf '{"action":"%s","args":%s}\n' "$action" "$body" | timeout "$limit" ucode /usr/share/maofan/appfilter.uc
+	else
+		printf '{"action":"%s","args":%s}\n' "$action" "$body" | ucode /usr/share/maofan/appfilter.uc
+	fi
+}
+
+case "$1" in
+	list)
+		echo '{"snapshot":{"action":""},"status":{},"visit_list":{"page":1,"page_size":20,"mac":""},"class_list":{},"dashboard":{},"nat_test":{}}'
+		;;
+	call)
+		case "$2" in
+			snapshot|status|visit_list|class_list|dashboard)
+				[ "$2" = "dashboard" ] && log_watch
+				BODY="$(cat)"
+				[ -n "$BODY" ] || BODY='{}'
+				run_ucode 12 "$2" "$BODY"
+				;;
+			nat_test)
+				BODY="$(cat)"
+				[ -n "$BODY" ] || BODY='{}'
+				run_ucode 20 "$2" "$BODY"
+				;;
+		esac
+		;;
+esac

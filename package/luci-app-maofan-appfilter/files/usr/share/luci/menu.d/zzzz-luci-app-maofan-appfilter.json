@@ -1,0 +1,26 @@
+{
+	"admin/dashboard": {
+		"title": "主页",
+		"order": 1,
+		"action": {
+			"type": "view",
+			"path": "maofan/ikuai"
+		},
+		"css": "maofan/ikuai.css",
+		"depends": {
+			"acl": [ "luci-app-maofan-appfilter" ]
+		}
+	},
+	"admin/network/maofan_appfilter": {
+		"title": "应用与上网行为",
+		"order": 15,
+		"action": {
+			"type": "view",
+			"path": "maofan/appfilter"
+		},
+		"css": "maofan/appfilter.css",
+		"depends": {
+			"acl": [ "luci-app-maofan-appfilter" ]
+		}
+	}
+}

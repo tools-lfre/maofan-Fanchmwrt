@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "release": 1,
+  "package_version": "1.0",
+  "updated": "2026-12-26",
+  "packages": [
+    "luci-theme-fanchm-maofan_1.0_all.ipk",
+    "luci-app-maofan-appfilter_1.0_all.ipk"
+  ],
+  "base_packages": [
+    "maofan-data",
+    "luci-app-maofan",
+    "luci-theme-maofan"
+  ],
+  "theme": "iKuai_Openwrt",
+  "mediaurlbase": "/luci-static/fanchm-maofan",
+  "notes": "FanchmWrt-style one-click theme with DPI application & URL panel"
+}

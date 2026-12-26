@@ -1,0 +1,242 @@
+/*
+ * FanchmWrt visual skin for the MaoFan LuCI shell
+ * Palette and layout tokens follow FanchmWrt's enterprise-blue design language.
+ * Base shell: luci-theme-maofan (Apache-2.0), see NOTICE.md.
+ * Loaded after cascade.css so all original functionality is preserved.
+ */
+
+:root {
+	--mf-bg: #edf2fa;
+	--mf-card: #ffffff;
+	--mf-card-subtle: #eaf1fc;
+	--mf-ink: #14233b;
+	--mf-muted: #596b82;
+	--mf-border: #dfe6f0;
+	--mf-accent: #3167d5;
+	--mf-down: #336bd7;
+	--mf-up: #15986e;
+	--mf-green: #05795a;
+	--mf-yellow: #965505;
+	--mf-danger: #bc3545;
+	--mf-ok-bg: rgba(5, 121, 90, .10);
+	--mf-ok-fg: #05795a;
+	--mf-warn-bg: #fff2d9;
+	--mf-warn-fg: #965505;
+	--mf-danger-bg: rgba(188, 53, 69, .10);
+	--mf-danger-fg: #be3949;
+	--mf-info-bg: #e7efff;
+	--mf-info-fg: #2458bf;
+	--mf-muted-bg: #eaf1fc;
+	--mf-muted-fg: #596b82;
+	--mf-primary: #3167d5;
+	--mf-primary-fg: #ffffff;
+	--mf-shadow: 0 2px 8px rgba(12, 29, 54, .05);
+	--fwx-panel-shadow: 0 8px 28px rgba(24, 35, 50, .10), 0 2px 5px rgba(24, 35, 50, .06);
+	--fwx-sidebar-bg: #f4f5f7;
+	--fwx-sidebar-width: 192px;
+	--background-color-high: #ffffff;
+	--background-color-medium: #eaf1fc;
+	--background-color-low: #f3f6fb;
+	--text-color-highest: #14233b;
+	--text-color-high: #1d2c44;
+	--text-color-medium: #596b82;
+	--text-color-low: #62748d;
+	--border-color-high: #a4b6d0;
+	--border-color-medium: #ccd8e9;
+	--border-color-low: #dfe6f0;
+	--primary-color-high: #275dc5;
+	--primary-color-medium: #3167d5;
+	--primary-color-low: #2857b6;
+	--focus-rgb: 49, 103, 213;
+	--selection-background: #e7efff;
+	--selection-text: #2458bf;
+}
+
+html[data-darkmode="true"] {
+	--mf-bg: #0d0e10;
+	--mf-card: #15171a;
+	--mf-card-subtle: #22252a;
+	--mf-ink: #f4f5f7;
+	--mf-muted: #a9afb7;
+	--mf-border: #262a2f;
+	--mf-accent: #7eacff;
+	--mf-down: #7eacff;
+	--mf-up: #52c99a;
+	--mf-green: #44caa1;
+	--mf-yellow: #edb66c;
+	--mf-danger: #ff8f98;
+	--mf-ok-bg: rgba(68, 202, 161, .14);
+	--mf-ok-fg: #44caa1;
+	--mf-warn-bg: rgba(237, 182, 108, .14);
+	--mf-warn-fg: #edb66c;
+	--mf-danger-bg: rgba(255, 143, 152, .14);
+	--mf-danger-fg: #ff8f98;
+	--mf-info-bg: rgba(126, 172, 255, .14);
+	--mf-info-fg: #90b8ff;
+	--mf-muted-bg: #22252a;
+	--mf-muted-fg: #a9afb7;
+	--mf-primary: #3167d5;
+	--mf-primary-fg: #ffffff;
+	--mf-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+	--fwx-panel-shadow: 0 12px 36px rgba(0, 0, 0, .44);
+	--fwx-sidebar-bg: #111214;
+	--background-color-high: #1b1d21;
+	--background-color-medium: #2b2f35;
+	--background-color-low: #22252a;
+	--text-color-highest: #f4f5f7;
+	--text-color-high: #e8eaed;
+	--text-color-medium: #a9afb7;
+	--text-color-low: #8a9099;
+	--border-color-high: #484e56;
+	--border-color-medium: #353a41;
+	--border-color-low: #262a2f;
+	--primary-color-high: #7eacff;
+	--primary-color-medium: #4f84e8;
+	--primary-color-low: #3d6fd0;
+	--focus-rgb: 126, 172, 255;
+	--selection-background: rgba(126, 172, 255, .13);
+	--selection-text: #90b8ff;
+}
+
+/* Sidebar: FanchmWrt 192px Chinese navigation rail */
+body > header {
+	width: var(--fwx-sidebar-width);
+	background: var(--fwx-sidebar-bg);
+	border-right: 1px solid var(--mf-border);
+	padding: 14px 10px 12px;
+}
+
+header .brand,
+header .brand:hover {
+	padding: 22px 8px 20px;
+	margin-bottom: 12px;
+	border-bottom: 1px solid var(--mf-border);
+}
+
+header #topmenu a,
+header #topmenu a:hover {
+	border-radius: 9px;
+	color: var(--text-color-medium);
+}
+
+header #topmenu a:hover {
+	background: var(--mf-card-subtle);
+	color: var(--mf-ink);
+}
+
+header #topmenu .mf-current > a,
+header #topmenu li.active > a {
+	background: var(--selection-background);
+	color: var(--selection-text);
+	font-weight: 600;
+}
+
+header #topmenu .dropdown-menu {
+	background: var(--mf-card);
+	border: 1px solid var(--mf-border);
+	border-radius: 10px;
+	box-shadow: var(--fwx-panel-shadow);
+}
+
+#maincontent.container {
+	margin-left: var(--fwx-sidebar-width);
+	padding: 22px 26px;
+}
+
+body > footer {
+	margin-left: calc(var(--fwx-sidebar-width) + 28px);
+}
+
+@media (min-width: 801px) {
+	html:not([data-nav="top"]) body > header {
+		overflow: hidden;
+	}
+	html:not([data-nav="top"]) header #topmenu.nav {
+		overflow-y: auto;
+		overflow-x: hidden;
+		min-height: 0;
+	}
+}
+
+html[data-sidebar="collapsed"]:not([data-nav="top"]) body > header {
+	width: 60px;
+	padding: 18px 8px 14px;
+}
+
+html[data-sidebar="collapsed"]:not([data-nav="top"]) #maincontent.container {
+	margin-left: 60px;
+}
+
+html[data-sidebar="collapsed"]:not([data-nav="top"]) body > footer {
+	margin-left: 88px;
+}
+
+/* Cards, tables and form controls */
+#maincontent .cbi-map,
+#maincontent .cbi-section,
+#maincontent .mf-dashboard .mf-card,
+#maincontent .mf-card {
+	background: var(--mf-card);
+	border: 1px solid var(--mf-border);
+	border-radius: 14px;
+	box-shadow: var(--mf-shadow);
+}
+
+.table {
+	border-radius: 10px;
+	overflow: hidden;
+	background-color: var(--mf-card);
+}
+
+.table .tr.table-titles > .th,
+.table .tr.cbi-section-table-titles > .th,
+.table .th {
+	background-color: var(--background-color-medium);
+	color: var(--text-color-medium);
+}
+
+.cbi-button,
+.cbi-button.important,
+button.important,
+input[type="submit"] {
+	border-radius: 9px;
+}
+
+.cbi-button.important,
+button.important,
+input[type="submit"].cbi-button-action {
+	background: linear-gradient(105deg, #296ce0, #485bd8);
+	color: #fff;
+	border: 0;
+	box-shadow: 0 5px 14px rgba(43, 90, 208, .22);
+}
+
+html[data-darkmode="true"] .cbi-button.important,
+html[data-darkmode="true"] button.important {
+	background: linear-gradient(105deg, #3167d5, #4f7de6);
+	box-shadow: 0 5px 14px rgba(0, 0, 0, .32);
+}
+
+.cbi-button:hover,
+button.important:hover {
+	filter: brightness(1.04);
+}
+
+/* Mobile top navigation bar */
+@media (max-width: 800px) {
+	body > header,
+	html[data-sidebar="collapsed"]:not([data-nav="top"]) body > header {
+		width: 100%;
+		background: linear-gradient(110deg, #19283f, #203453);
+		color: #f2f6ff;
+		border-bottom: 1px solid rgba(92, 106, 123, .34);
+	}
+	#maincontent.container,
+	html[data-sidebar="collapsed"]:not([data-nav="top"]) #maincontent.container {
+		margin-left: 0;
+	}
+	body > footer,
+	html[data-sidebar="collapsed"]:not([data-nav="top"]) body > footer {
+		margin-left: 0;
+	}
+}

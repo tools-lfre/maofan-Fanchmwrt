@@ -1,0 +1,15 @@
+{
+	"luci-app-maofan-appfilter": {
+		"description": "Read DPI application, URL and browsing telemetry aggregated by MaoFan",
+		"read": {
+			"ubus": {
+				"maofan-appfilter": [ "snapshot", "status", "visit_list", "class_list", "dashboard" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"maofan-appfilter": [ "nat_test" ]
+			}
+		}
+	}
+}

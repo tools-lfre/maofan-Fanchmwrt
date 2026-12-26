@@ -1,0 +1,24 @@
+		{% if (!blank_page): %}
+		</div>
+		<footer>
+			<span>
+				Powered by
+				<a class="mf-footer-theme" href="https://github.com/tools-lfre/luci-theme-maofan" target="_blank" rel="noreferrer" title="MaoFan 主题外壳 · Apache-2.0 · by Alin·老张">MaoFan</a>
+				/
+				<a href="https://www.fanchmwrt.com/" target="_blank" rel="noreferrer" title="FanchmWrt design language">FanchmWrt Style</a>
+				/
+				<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer" title="{{ version.luciname }} ({{ version.luciversion }})">LuCI</a>
+				/
+				<a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">
+					{{ version.distname }} {{ version.distversion }}{% if (version.distrevision): %} ({{ version.distrevision }}){% endif %}</a>
+				{% if (lua_active): %}
+					/ {{ _('Lua compatibility mode active') }}
+				{% endif %}
+			</span>
+			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
+		</footer>
+		<script src="{{ media }}/theme.js?v=1.3.2-2"></script>
+		<script>L.require('menu-fanchm-maofan')</script>
+		{% endif %}
+	</body>
+</html>
